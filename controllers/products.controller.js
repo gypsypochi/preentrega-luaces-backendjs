@@ -47,6 +47,12 @@ export const createProductController = async (req, res) => {
     category
   } = req.body || {};
 
+  if (!title || price === undefined || !category) {
+    return res.status(400).json({
+      error: "Faltan datos obligatorios para crear el producto"
+    });
+  }
+
   try {
     const product = await createProduct(title, price, category, { log: false, throwOnError: true });
 

@@ -8,6 +8,7 @@ import {
   healthController,
   notFoundController
 } from "./controllers/app.controller.js";
+import { authMiddleware } from "./middleware/auth.middleware.js";
 
 dotenv.config();
 await import("./config/firebase.js");
@@ -20,8 +21,7 @@ app.use(bodyParser.json());
 
 app.get("/", healthController);
 
-app.use("/api/products", productsRouter);
-app.use("/products", productsRouter);
+app.use("/api/products", authMiddleware, productsRouter);
 app.use("/auth", authRouter);
 
 app.use(notFoundController);
