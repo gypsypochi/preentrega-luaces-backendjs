@@ -1,13 +1,8 @@
 import { Router } from "express";
+import { loginController } from "../controllers/auth.controller.js";
 
 const router = Router();
 
-router.post("/login", (req, res) => {
-
-  res.status(200).json({
-    message: "Ruta preparada para autenticación"
-  });
-
-});
+router.post("/login", loginController);
 
 export default router;
