@@ -3,6 +3,7 @@ import cors from "cors";
 import bodyParser from "body-parser";
 import dotenv from "dotenv";
 import productsRouter from "./routes/products.routes.js";
+import authRouter from "./routes/auth.routes.js";
 
 dotenv.config();
 
@@ -21,7 +22,9 @@ app.get("/", (req, res) => {
 
 });
 
+app.use("/api/products", productsRouter);
 app.use("/products", productsRouter);
+app.use("/auth", authRouter);
 
 app.use((req, res) => {
 

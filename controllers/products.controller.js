@@ -45,7 +45,7 @@ export const createProductController = async (req, res) => {
     title,
     price,
     category
-  } = req.body;
+  } = req.body || {};
 
   const product = await createProduct(title, price, category, { log: false });
 

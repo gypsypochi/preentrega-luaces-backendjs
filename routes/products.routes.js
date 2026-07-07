@@ -11,6 +11,7 @@ const router = Router();
 
 router.get("/", getProductsController);
 router.get("/:id", getProductByIdController);
+router.post("/create", createProductController);
 router.post("/", createProductController);
 router.delete("/:id", deleteProductController);
 
