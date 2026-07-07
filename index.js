@@ -1,141 +1,35 @@
-import { parseArguments } from "./utils/parser.js";
+import express from "express";
+import cors from "cors";
+import bodyParser from "body-parser";
+import dotenv from "dotenv";
 
-import {
-  getAllProducts,
-  getProductById,
-  createProduct,
-  deleteProduct
-} from "./services/products.service.js";
+dotenv.config();
 
-const command = parseArguments();
+const app = express();
+const PORT = process.env.PORT || 3000;
 
-const {
-  method,
-  endpoint,
-  params
-} = command;
+app.use(cors());
+app.use(bodyParser.json());
 
+app.get("/", (req, res) => {
 
-// Función ayuda
-const showHelp = () => {
+  res.json({
+    status: "ok",
+    message: "Servidor funcionando"
+  });
 
-  console.log(`
-==============================
- COMANDOS DISPONIBLES
-==============================
+});
 
-GET todos los productos:
-npm run start GET products
+app.use((req, res) => {
 
-GET producto por ID:
-npm run start GET products/3
+  res.status(404).json({
+    error: "Ruta no encontrada"
+  });
 
-POST crear producto:
-npm run start POST products T-Shirt 300 remeras
+});
 
-DELETE eliminar producto:
-npm run start DELETE products/7
+app.listen(PORT, () => {
 
-==============================
-`);
+  console.log(`Servidor escuchando en el puerto ${PORT}`);
 
-};
-
-
-// Validación básica
-if (!method || !endpoint) {
-
-  console.log("Faltan argumentos.");
-
-  showHelp();
-
-}
-
-
-// GET todos los productos
-else if (
-  method === "GET" &&
-  endpoint === "products"
-) {
-
-  await getAllProducts();
-
-}
-
-
-// GET producto por ID
-else if (
-  method === "GET" &&
-  endpoint.startsWith("products/")
-) {
-
-  const id = endpoint.split("/")[1];
-
-  if (!id) {
-
-    console.log("Debe ingresar un ID válido.");
-
-  } else {
-
-    await getProductById(id);
-
-  }
-
-}
-
-
-// POST crear producto
-else if (
-  method === "POST" &&
-  endpoint === "products"
-) {
-
-  const [title, price, category] = params;
-
-  if (!title || !price || !category) {
-
-    console.log("Faltan parámetros para crear el producto.");
-
-    console.log(`
-Ejemplo:
-npm run start POST products T-Shirt 300 remeras
-`);
-
-  } else {
-
-    await createProduct(title, price, category);
-
-  }
-
-}
-
-
-// DELETE producto
-else if (
-  method === "DELETE" &&
-  endpoint.startsWith("products/")
-) {
-
-  const id = endpoint.split("/")[1];
-
-  if (!id) {
-
-    console.log("Debe ingresar un ID válido.");
-
-  } else {
-
-    await deleteProduct(id);
-
-  }
-
-}
-
-
-// Comando inválido
-else {
-
-  console.log("Comando no reconocido.");
-
-  showHelp();
-
-}
+});

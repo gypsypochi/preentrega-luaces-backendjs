@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node index.js",
-    "dev": "node --watch index.js"
+    "dev": "node --watch index.js",
+    "cli": "node cli.js"
   },
   "dependencies": {
     "body-parser": "^2.2.0",
