@@ -2,7 +2,6 @@ import express from "express";
 import cors from "cors";
 import bodyParser from "body-parser";
 import dotenv from "dotenv";
-import "./config/firebase.js";
 import productsRouter from "./routes/products.routes.js";
 import authRouter from "./routes/auth.routes.js";
 import {
@@ -11,6 +10,7 @@ import {
 } from "./controllers/app.controller.js";
 
 dotenv.config();
+await import("./config/firebase.js");
 
 const app = express();
 const PORT = process.env.PORT || 3000;

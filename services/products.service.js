@@ -1,16 +1,19 @@
-import { BASE_URL } from "../config/api.js";
+import {
+  create,
+  deleteById,
+  getAll,
+  getById
+} from "../models/product.model.js";
 
 
-// GET todos los productos
 export const getAllProducts = async (options = {}) => {
 
   const { log = true } = options;
+  const fallbackMessage = "Error al obtener productos:";
 
   try {
 
-    const response = await fetch(`${BASE_URL}/products`);
-
-    const products = await response.json();
+    const products = await getAll();
 
     if (log) {
 
@@ -26,9 +29,13 @@ export const getAllProducts = async (options = {}) => {
 
     if (log) {
 
-      console.error("Error al obtener productos:");
+      console.error(fallbackMessage);
       console.error(error.message);
 
+    }
+
+    if (options.throwOnError) {
+      throw error;
     }
 
     return null;
@@ -37,17 +44,14 @@ export const getAllProducts = async (options = {}) => {
 
 };
 
-
-// GET producto por ID
 export const getProductById = async (id, options = {}) => {
 
   const { log = true } = options;
+  const fallbackMessage = "Error al obtener el producto:";
 
   try {
 
-    const response = await fetch(`${BASE_URL}/products/${id}`);
-
-    const product = await response.json();
+    const product = await getById(id);
 
     if (log) {
 
@@ -63,9 +67,13 @@ export const getProductById = async (id, options = {}) => {
 
     if (log) {
 
-      console.error("Error al obtener el producto:");
+      console.error(fallbackMessage);
       console.error(error.message);
 
+    }
+
+    if (options.throwOnError) {
+      throw error;
     }
 
     return null;
@@ -77,6 +85,7 @@ export const getProductById = async (id, options = {}) => {
 export const createProduct = async (title, price, category, options = {}) => {
 
   const { log = true } = options;
+  const fallbackMessage = "Error al crear producto:";
 
   try {
 
@@ -86,19 +95,7 @@ export const createProduct = async (title, price, category, options = {}) => {
       category
     };
 
-    const response = await fetch(`${BASE_URL}/products`, {
-
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify(newProduct)
-
-    });
-
-    const createdProduct = await response.json();
+    const createdProduct = await create(newProduct);
 
     if (log) {
 
@@ -114,9 +111,13 @@ export const createProduct = async (title, price, category, options = {}) => {
 
     if (log) {
 
-      console.error("Error al crear producto:");
+      console.error(fallbackMessage);
       console.error(error.message);
 
+    }
+
+    if (options.throwOnError) {
+      throw error;
     }
 
     return null;
@@ -128,16 +129,11 @@ export const createProduct = async (title, price, category, options = {}) => {
 export const deleteProduct = async (id, options = {}) => {
 
   const { log = true } = options;
+  const fallbackMessage = "Error al eliminar producto:";
 
   try {
 
-    const response = await fetch(`${BASE_URL}/products/${id}`, {
-
-      method: "DELETE"
-
-    });
-
-    const deletedProduct = await response.json();
+    const deletedProduct = await deleteById(id);
 
     if (log) {
 
@@ -153,9 +149,13 @@ export const deleteProduct = async (id, options = {}) => {
 
     if (log) {
 
-      console.error("Error al eliminar producto:");
+      console.error(fallbackMessage);
       console.error(error.message);
 
+    }
+
+    if (options.throwOnError) {
+      throw error;
     }
 
     return null;
