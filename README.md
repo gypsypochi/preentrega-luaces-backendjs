@@ -1,8 +1,8 @@
-LUACES MICAELA NATALIA - TALENTO TECH, CURSO BACKEND NODE JS
+# LUACES MICAELA NATALIA - TALENTO TECH, CURSO BACKEND NODE JS
 
-# Preentrega 1 - Gestión de Productos con FakeStore API 
+# Proyecto Final - Gestión de Productos
 
-Proyecto realizado con Node.js utilizando ESModules y la API FakeStore para gestionar productos desde la terminal.
+Proyecto realizado con **Node.js** utilizando **Express**, **ESModules**, **Firebase Firestore** y **JSON Web Token (JWT)** para gestionar productos mediante una API REST protegida. Además, el proyecto mantiene un CLI funcional para realizar operaciones desde la terminal.
 
 ---
 
@@ -11,7 +11,13 @@ Proyecto realizado con Node.js utilizando ESModules y la API FakeStore para gest
 - Node.js
 - JavaScript
 - ESModules
-- FakeStore API
+- Express
+- Firebase Admin
+- Firestore
+- JSON Web Token (JWT)
+- dotenv
+- cors
+- body-parser
 
 ---
 
@@ -19,56 +25,179 @@ Proyecto realizado con Node.js utilizando ESModules y la API FakeStore para gest
 
 1. Clonar o descargar el proyecto.
 
-2. Instalar dependencias de Node.js:
+2. Instalar las dependencias:
 
 ```bash
 npm install
+```
 
-3. Ejecutar comandos desde la terminal.
+3. Crear un archivo `.env` en la raíz del proyecto utilizando como referencia el archivo `.env.example`.
+
+4. Iniciar el servidor:
+
+```bash
+npm start
+```
 
 ---
 
-# Comandos disponibles
+# Variables de entorno
+
+El proyecto utiliza las siguientes variables:
+
+```env
+PORT=3000
+JWT_SECRET=clave_super_secreta
+JWT_EXPIRES_IN=1h
+ADMIN_EMAIL=admin@test.com
+ADMIN_PASSWORD=123456
+GOOGLE_APPLICATION_CREDENTIALS=./firebase-key.json
+FIREBASE_PROJECT_ID=
+```
+
+---
+
+# Scripts disponibles
+
+## Iniciar el servidor
+
+```bash
+npm start
+```
+
+---
+
+## Ejecutar en modo desarrollo
+
+```bash
+npm run dev
+```
+
+---
+
+## Ejecutar el CLI
+
+```bash
+npm run cli
+```
+
+---
+
+# Endpoints disponibles
+
+## Health Check
+
+```http
+GET /
+```
+
+---
+
+## Login
+
+```http
+POST /auth/login
+```
+
+---
 
 ## Obtener todos los productos
 
-npm run start GET products
+```http
+GET /api/products
+```
 
 ---
 
 ## Obtener un producto por ID
 
-npm run start GET products/3
+```http
+GET /api/products/:id
+```
 
 ---
 
 ## Crear un producto
 
-npm run start POST products T-Shirt 300 remeras
+```http
+POST /api/products/create
+```
 
 ---
 
 ## Eliminar un producto
 
-npm run start DELETE products/7
-
-# Características implementadas
-
-- Uso de process.argv para capturar comandos
-- Peticiones asíncronas con fetch
-- Uso de ESModules
-- Parser de comandos personalizado
-- Manejo de errores con try/catch
-- Validaciones básicas de parámetros
-- Código modular y organizado
-- Métodos GET, POST y DELETE
-- Uso de destructuring y spread operator
-- Uso de métodos de arrays y strings
+```http
+DELETE /api/products/:id
+```
 
 ---
 
-# API utilizada
+# Comandos disponibles (CLI)
 
-FakeStore API
+## Obtener todos los productos
 
-https://fakestoreapi.com/
+```bash
+npm run cli GET products
+```
+
+---
+
+## Obtener un producto por ID
+
+```bash
+npm run cli GET products/1
+```
+
+---
+
+## Crear un producto
+
+```bash
+npm run cli POST products T-Shirt 300 remeras
+```
+
+---
+
+## Eliminar un producto
+
+```bash
+npm run cli DELETE products/1
+```
+
+---
+
+# Características implementadas
+
+- API REST desarrollada con Express.
+- Autenticación mediante JWT.
+- Protección de rutas mediante middleware.
+- CRUD de productos utilizando Firebase Firestore.
+- CLI para gestión de productos desde la terminal.
+- Uso de variables de entorno con dotenv.
+- Arquitectura modular utilizando:
+  - Config
+  - Controllers
+  - Middleware
+  - Models
+  - Routes
+  - Services
+  - Utils
+- Manejo básico de errores HTTP.
+- Validaciones básicas para autenticación y creación de productos.
+
+---
+
+# Base de datos utilizada
+
+Firebase Firestore
+
+La aplicación utiliza **Firebase Admin** para conectarse a Firestore y almacenar la información de los productos.
+
+---
+
+# Autor
+
+**LUACES MICAELA NATALIA**
+
+Talento Tech - Curso Backend Node.js
