@@ -2,7 +2,9 @@ import { BASE_URL } from "../config/api.js";
 
 
 // GET todos los productos
-export const getAllProducts = async () => {
+export const getAllProducts = async (options = {}) => {
+
+  const { log = true } = options;
 
   try {
 
@@ -10,14 +12,26 @@ export const getAllProducts = async () => {
 
     const products = await response.json();
 
-    console.log("\nLista de productos:\n");
+    if (log) {
 
-    console.log(products);
+      console.log("\nLista de productos:\n");
+
+      console.log(products);
+
+    }
+
+    return products;
 
   } catch (error) {
 
-    console.error("Error al obtener productos:");
-    console.error(error.message);
+    if (log) {
+
+      console.error("Error al obtener productos:");
+      console.error(error.message);
+
+    }
+
+    return null;
 
   }
 
@@ -25,7 +39,9 @@ export const getAllProducts = async () => {
 
 
 // GET producto por ID
-export const getProductById = async (id) => {
+export const getProductById = async (id, options = {}) => {
+
+  const { log = true } = options;
 
   try {
 
@@ -33,20 +49,34 @@ export const getProductById = async (id) => {
 
     const product = await response.json();
 
-    console.log("\nProducto encontrado:\n");
+    if (log) {
 
-    console.log(product);
+      console.log("\nProducto encontrado:\n");
+
+      console.log(product);
+
+    }
+
+    return product;
 
   } catch (error) {
 
-    console.error("Error al obtener el producto:");
-    console.error(error.message);
+    if (log) {
+
+      console.error("Error al obtener el producto:");
+      console.error(error.message);
+
+    }
+
+    return null;
 
   }
 
 };
 
-export const createProduct = async (title, price, category) => {
+export const createProduct = async (title, price, category, options = {}) => {
+
+  const { log = true } = options;
 
   try {
 
@@ -70,20 +100,34 @@ export const createProduct = async (title, price, category) => {
 
     const createdProduct = await response.json();
 
-    console.log("\nProducto creado correctamente:\n");
+    if (log) {
 
-    console.log(createdProduct);
+      console.log("\nProducto creado correctamente:\n");
+
+      console.log(createdProduct);
+
+    }
+
+    return createdProduct;
 
   } catch (error) {
 
-    console.error("Error al crear producto:");
-    console.error(error.message);
+    if (log) {
+
+      console.error("Error al crear producto:");
+      console.error(error.message);
+
+    }
+
+    return null;
 
   }
 
 };
 
-export const deleteProduct = async (id) => {
+export const deleteProduct = async (id, options = {}) => {
+
+  const { log = true } = options;
 
   try {
 
@@ -95,14 +139,26 @@ export const deleteProduct = async (id) => {
 
     const deletedProduct = await response.json();
 
-    console.log("\nProducto eliminado correctamente:\n");
+    if (log) {
 
-    console.log(deletedProduct);
+      console.log("\nProducto eliminado correctamente:\n");
+
+      console.log(deletedProduct);
+
+    }
+
+    return deletedProduct;
 
   } catch (error) {
 
-    console.error("Error al eliminar producto:");
-    console.error(error.message);
+    if (log) {
+
+      console.error("Error al eliminar producto:");
+      console.error(error.message);
+
+    }
+
+    return null;
 
   }
 
